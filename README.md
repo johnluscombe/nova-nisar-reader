@@ -1,4 +1,8 @@
+<img src="public/icons/nova-nisar.png" alt="Nova NISAR icon" width="96" height="96" />
+
 # NISAR Reader
+
+[![Coverage](/../coverage/coverage.svg)](/../coverage/coverage-summary.json)
 
 A separately installed Nova reader for NISAR HDF5 products. The plugin ID is
 `nova.nisar-reader`, and opened products declare `productType: "nisar"`.
@@ -76,3 +80,28 @@ For local development, run `npm run test:host:pack` in Nova, then
 `NOVA_TEST_HOST=../nova npm run test:host` here. See Nova's
 [plugin testing guide](https://github.com/johnluscombe/nova/blob/main/docs/plugin-testing.md)
 for setup, dependencies, and host version details.
+
+## Coverage
+
+Run `npm run test:coverage` for HTML, JSON, and LCOV reports under `coverage/`.
+Open `coverage/index.html` for the report links and repository line percentage.
+CI uploads a `repository-coverage` artifact and publishes the README badge from
+successful `main` builds. Pull requests report coverage without publishing badges.
+The first successful CI run creates the `coverage` branch. The badge is a repository-hosted SVG with a relative branch link, so it works
+with private repositories and forks without a public badge service.
+
+Install `requirements-dev.txt` into the same Python interpreter used by the
+tests, then set `NOVA_TEST_PYTHON` to that interpreter when needed. The command
+runs the existing Node tests and Python integration suites, collecting Python
+subprocesses through an opt-in startup hook. It does not modify your interpreter
+or the normal test commands. Plugin requirements must also be installed.
+
+The badge combines covered/total TypeScript and Python lines, not an average of
+percentages. TypeScript uses c8/Istanbul with compiler source maps; Python uses
+coverage.py with source and packaged backend paths merged. Untested source files
+are included. Dependencies, the Nova toolkit, tests, and generated copies are
+excluded. `coverage/repository-summary.json` records each language's counts.
+
+For readers, download the GUI toolkit with `npm run test:host` first or set
+`NOVA_SCIENTIFIC_TOOLKIT` to a local Nova scientific/backend directory. Playwright
+still runs separately; its GUI execution is not included in this coverage number.
