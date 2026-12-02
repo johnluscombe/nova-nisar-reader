@@ -1,0 +1,12 @@
+{
+    "apiVersion": 1,
+    "id": "nova.nisar-reader",
+    "name": "NISAR Reader",
+    "main": "index.js",
+    "extensions": ["h5", "hdf5", "hdf"],
+    "imageTab": "NISAR",
+    "parameters": {
+        "python": "auto",
+        "managedDependencies": true
+    }
+}

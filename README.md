@@ -1,0 +1,64 @@
+# NISAR Reader
+
+A separately installed Nova reader for NISAR HDF5 products. The plugin ID is
+`nova.nisar-reader`, and opened products declare `productType: "nisar"`.
+
+Supported families include RSLC, GSLC, GCOV, RIFG, RUNW, GUNW, ROFF, and GOFF.
+The reader owns HDF5 recognition, source layers, scalar/complex interpretation,
+coordinates, and raw metadata. Nova supplies generic previews, statistics,
+histograms, pixel inspection, slices, polygons, color scales, and exports through
+its injected scientific toolkit. Native HDF5 files can be saved unchanged;
+display raster exports remain available. Native cropping is unsupported.
+
+## Build and install
+
+Use Node 24 or newer:
+
+```sh
+npm ci
+npm test
+```
+
+Copy or symlink the entire `dist` directory into
+`<userData>/plugins/nisar-reader`, then restart Nova. For macOS
+**development mode**, that directory is normally
+`~/Library/Application Support/Nova-development/plugins/`. Installed Nova uses
+`~/Library/Application Support/Nova/plugins/`. `NOVA_DEV_PROFILE` can override
+the development profile location.
+
+Alternatively, from Nova's app repository:
+
+```sh
+NOVA_DEV_PLUGINS_DIRECTORY=../nova-nisar-reader/dist npm run dev
+```
+
+Symlink each plugin into the development profile to use multiple plugins at once.
+Rebuild a plugin and restart Nova after changes.
+
+The default `parameters.python: "auto"` uses Nova's Python service to prepare
+this plugin's `requirements.txt`. You can configure an existing virtual
+environment's Python executable in the installed `plugin.json`. Set
+`managedDependencies: false` only if that interpreter already has the required
+NumPy, Pillow, h5py, and rasterio packages. SarPy and SARkit are not required.
+
+## Tests and examples
+
+```sh
+npm test
+NOVA_SCIENTIFIC_TOOLKIT=/path/to/nova/src-electron/electron-assets/scientific/backend \
+  /path/to/venv/bin/python scripts/test-python.py
+```
+
+Python suites exercise source imagery/covariance, interferometry, offsets,
+malformed data, and HDF5 link restrictions against Nova's generic toolkit.
+No Nova source imports are compiled into the TypeScript plugin. The worker
+protocol follows the matching Nova prerelease; it is not a separately versioned
+Python SDK. The TypeScript SDK remains pinned to its local 0.1.0 archive.
+Nova's `npm run sdk:refresh` refreshes adjacent SDK consumers.
+
+[Supported products and limitations](docs/nisar.md) describe the current scope.
+[Examples](examples/data/README.md) are synthetic fixtures, not real mission
+acquisitions or evidence of complete specification compliance.
+Old unreleased scenarios using `nova.nisar` should have their images added again.
+
+This is a local repository with no remote or publication configured.
