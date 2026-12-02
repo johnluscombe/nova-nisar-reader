@@ -62,3 +62,17 @@ acquisitions or evidence of complete specification compliance.
 Old unreleased scenarios using `nova.nisar` should have their images added again.
 
 This is a local repository with no remote or publication configured.
+
+## GUI tests
+
+Product-specific Playwright tests live in `tests/e2e`. Download the Nova GUI
+host with `npm run test:host`, then run `npm run test:e2e`. Set
+`NOVA_TEST_PYTHON` to an interpreter with this plugin's requirements installed.
+The download uses authenticated `gh` access to `johnluscombe/nova` Actions
+artifacts; CI uses `NOVA_GUI_TOKEN` when cross-repository access is private.
+Pin a build with `NOVA_GUI_RUN_ID`.
+
+For local development, run `npm run test:host:pack` in Nova, then
+`NOVA_TEST_HOST=../nova npm run test:host` here. See Nova's
+[plugin testing guide](https://github.com/johnluscombe/nova/blob/main/docs/plugin-testing.md)
+for setup, dependencies, and host version details.
