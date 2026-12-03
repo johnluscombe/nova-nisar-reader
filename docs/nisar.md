@@ -1,8 +1,7 @@
 # NISAR products
 
 The separately installed NISAR Reader plugin opens local NISAR `.h5` and `.hdf5`
-products using Nova’s included Python runtime; no separate plugin installation
-is required. Use **Add Image**, drag and drop, or import a ZIP containing the HDF5
+products using Nova’s managed Python runtime. Install this reader plugin first. Use **Add Image**, drag and drop, or import a ZIP containing the HDF5
 file. Nova identifies NISAR from its mission metadata and science hierarchy;
 arbitrary HDF5 arrays and other missions are not treated as NISAR imagery.
 RIFG, RUNW, and GUNW interferometric products are supported in addition to the
@@ -82,8 +81,8 @@ Metadata identifies the product/version, instrument, frequency, polarization or
 covariance term, HDF5 dataset path, sample type, acquisition times, orbit/track,
 and coordinate interpretation when available.
 
-**Save** with the original `.h5`/`.hdf5` extension copies the complete source
-product. Save to PNG/JPEG/TIFF or another raster export format to export the
+**Export** with the original `.h5`/`.hdf5` extension copies the complete source
+product. Export to PNG/JPEG/TIFF or another raster export format to export the
 selected layer using its current display scaling and palette. Display exports
 are visual rasters, not scientific NISAR products. Native cropping, SICD/SIDD
 creation, terrain correction, geocoding, and InSAR processing are unavailable.
@@ -99,8 +98,8 @@ when restoring a workspace.
 
 ## Setup and examples
 
-Install this repository’s `requirements.txt` into the plugin's
-configured Python environment. NISAR uses **h5py** and NumPy for HDF5 reads and
+Nova prepares this repository’s `requirements.txt` automatically. Developers
+using an unmanaged interpreter must install those requirements themselves. NISAR uses **h5py** and NumPy for HDF5 reads and
 Rasterio for CRS interpretation. ISCE3 is not required.
 
 The example directory contains `nisar-demo-rslc.h5`, `nisar-demo-gslc.h5`,
@@ -162,7 +161,7 @@ missing coordinate vectors fall back to source pixels. Existing polygon handling
 clears regions when the selected grid dimensions change.
 
 Workspaces, slices, source inspection, ROI statistics, and color limits retain the
-selected layer/quantity. **Save** with the original HDF5 extension copies the
+selected layer/quantity. **Export** with the original HDF5 extension copies the
 complete source file; display exports use the selected quantity and palette.
 Cropping, phase-to-displacement conversion, interferogram formation, unwrapping,
 coherence estimation, and applying atmospheric/ionospheric/tidal corrections are
