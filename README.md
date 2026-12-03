@@ -63,7 +63,7 @@ Nova's `npm run sdk:refresh` refreshes adjacent SDK consumers.
 [Supported products and limitations](docs/nisar.md) describe the current scope.
 [Examples](examples/data/README.md) are synthetic fixtures, not real mission
 acquisitions or evidence of complete specification compliance.
-Old unreleased scenarios using `nova.nisar` should have their images added again.
+Old unreleased workspaces using `nova.nisar` should have their images added again.
 
 This is a local repository with no remote or publication configured.
 

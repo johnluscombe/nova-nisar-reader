@@ -24,8 +24,8 @@ NISAR's half-precision complex32 representation.
 Open **Image → View → Metadata → NISAR layer** to choose an
 instrument/frequency/polarization layer. Selection is one-based. Legacy layers remain ordered by instrument, frequency,
 and polarization; complex GCOV cross-terms are appended after all legacy layers
-to preserve existing scenario and graph selections. Each widget and existing slice graph
-retains its own layer. Scenarios save the source path, selection, and display
+to preserve existing workspace and graph selections. Each widget and existing slice graph
+retains its own layer. Workspaces save the source path, selection, and display
 scaling; ZIP imports use a durable application-data copy.
 
 Changing layers resets the custom color scale and returns to the default display
@@ -95,7 +95,7 @@ Source data is read by windows or bounded sample grids rather than loading whole
 rasters. HDF5 compression may still require decoding complete source chunks.
 External/soft links, virtual datasets, and externally stored datasets in the
 accessed science or metadata paths are rejected. Keep the HDF5 file accessible
-when restoring a scenario.
+when restoring a workspace.
 
 ## Setup and examples
 
@@ -161,7 +161,7 @@ spacing; Nova never substitutes one section's grid for another. Unsupported or
 missing coordinate vectors fall back to source pixels. Existing polygon handling
 clears regions when the selected grid dimensions change.
 
-Scenarios, slices, source inspection, ROI statistics, and color limits retain the
+Workspaces, slices, source inspection, ROI statistics, and color limits retain the
 selected layer/quantity. **Save** with the original HDF5 extension copies the
 complete source file; display exports use the selected quantity and palette.
 Cropping, phase-to-displacement conversion, interferogram formation, unwrapping,

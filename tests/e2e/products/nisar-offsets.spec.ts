@@ -1,6 +1,6 @@
 import path from "node:path";
 import { test, expect } from "../support/fixtures";
-import { chooseFile, clickRibbon, createScenario } from "../support/helpers";
+import { chooseFile, clickRibbon, createWorkspace } from "../support/helpers";
 
 for (const kind of ["ROFF", "GOFF"]) {
     test(`NISAR ${kind} offset layers and grids restore`, async ({
@@ -12,7 +12,7 @@ for (const kind of ["ROFF", "GOFF"]) {
         );
         const name = path.basename(source);
         const page = await application.firstWindow();
-        const scenario = await createScenario(application, page, profile);
+        const workspace = await createWorkspace(application, page, profile);
 
         await chooseFile(application, source);
         await clickRibbon(page, "Add Image");
@@ -72,7 +72,7 @@ for (const kind of ["ROFF", "GOFF"]) {
 
         // Reopen from disk to verify persistence beyond the current widget state.
         await clickRibbon(page, "Close");
-        await chooseFile(application, scenario);
+        await chooseFile(application, workspace);
         await clickRibbon(page, "Open");
 
         await expect(preview).toBeVisible();

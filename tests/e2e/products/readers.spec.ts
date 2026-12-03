@@ -1,7 +1,7 @@
 import {
     clickRibbon,
     selectRibbonFor,
-    createScenario,
+    createWorkspace,
     chooseFile
 } from "../support/helpers";
 import { test, expect, python } from "../support/fixtures";
@@ -48,7 +48,7 @@ if sys.argv[3]=='GSLC':
         ]);
 
         const page = await application.firstWindow();
-        const scenario = await createScenario(application, page, profile);
+        const workspace = await createWorkspace(application, page, profile);
 
         await chooseFile(application, kind === "GSLC" ? archive : file);
         await clickRibbon(page, "Add Image");
@@ -168,7 +168,7 @@ if sys.argv[3]=='GSLC':
 
         // Reopen from disk to verify persistence beyond the current widget state.
         await clickRibbon(page, "Close");
-        await chooseFile(application, scenario);
+        await chooseFile(application, workspace);
         await clickRibbon(page, "Open");
 
         await expect(preview).toBeVisible();
@@ -211,7 +211,7 @@ test("full NISAR GCOV switches between diagonal power and complex covariance and
     ]);
 
     const page = await application.firstWindow();
-    const scenario = await createScenario(application, page, profile);
+    const workspace = await createWorkspace(application, page, profile);
 
     await chooseFile(application, source);
     await clickRibbon(page, "Add Image");
@@ -311,7 +311,7 @@ test("full NISAR GCOV switches between diagonal power and complex covariance and
 
     // Reopen from disk to verify persistence beyond the current widget state.
     await clickRibbon(page, "Close");
-    await chooseFile(application, scenario);
+    await chooseFile(application, workspace);
     await clickRibbon(page, "Open");
 
     await expect(preview).toBeVisible();
@@ -350,7 +350,7 @@ for (const kind of ["RIFG", "RUNW", "GUNW"]) {
         ]);
 
         const page = await application.firstWindow();
-        const scenario = await createScenario(application, page, profile);
+        const workspace = await createWorkspace(application, page, profile);
 
         await chooseFile(application, source);
         await clickRibbon(page, "Add Image");
@@ -470,7 +470,7 @@ for (const kind of ["RIFG", "RUNW", "GUNW"]) {
 
         // Reopen from disk to verify persistence beyond the current widget state.
         await clickRibbon(page, "Close");
-        await chooseFile(application, scenario);
+        await chooseFile(application, workspace);
         await clickRibbon(page, "Open");
 
         await expect(preview).toBeVisible();
