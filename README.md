@@ -2,6 +2,7 @@
 
 # NISAR Reader
 
+[![CI](https://github.com/johnluscombe/nova-nisar-reader/actions/workflows/ci.yml/badge.svg)](https://github.com/johnluscombe/nova-nisar-reader/actions/workflows/ci.yml)
 [![Coverage](/../coverage/coverage.svg)](/../coverage/coverage-summary.json)
 
 A separately installed Nova reader for NISAR HDF5 products. The plugin ID is
