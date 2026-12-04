@@ -1,5 +1,7 @@
 # NISAR products
 
+For implementation details, see the [developer parsing guide](formats/nisar.md).
+
 The separately installed NISAR Reader plugin opens local NISAR `.h5` and `.hdf5`
 products using Nova’s managed Python runtime. Install this reader plugin first. Use **Add Image**, drag and drop, or import a ZIP containing the HDF5
 file. Nova identifies NISAR from its mission metadata and science hierarchy;
